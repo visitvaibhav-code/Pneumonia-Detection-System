@@ -127,3 +127,50 @@ project directory before running an application workflow that loads it.
 This project is developed for educational purposes only. It is not a
 clinically validated diagnostic tool and must not be used as a
 substitute for professional medical advice or diagnosis.
+
+
+## 9. Model Performance and Outcome
+
+The CNN model was trained for 6 epochs using TensorFlow and Keras.
+
+### Training Results
+
+| Metric | Result |
+|---|---:|
+| Final Training Accuracy | 97.80% |
+| Final Validation Accuracy | 87.50% |
+| Best Validation Accuracy | 93.75% |
+| Test Accuracy | **78.37%** |
+| Test Loss | 0.9393 |
+
+### Test Dataset Results
+
+The model was evaluated on 624 chest X-ray images.
+
+| Actual Class | Number of Images |
+|---|---:|
+| NORMAL | 234 |
+| PNEUMONIA | 390 |
+
+### Prediction Distribution
+
+| Predicted Class | Predictions |
+|---|---:|
+| NORMAL | 113 |
+| PNEUMONIA | 511 |
+
+### Confusion Matrix
+
+| Actual / Predicted | NORMAL | PNEUMONIA |
+|---|---:|---:|
+| NORMAL | 106 | 128 |
+| PNEUMONIA | 7 | 383 |
+
+The model correctly classified 106 NORMAL images and 383 PNEUMONIA images.
+
+**Observation:** The model identifies most PNEUMONIA images but misclassifies some NORMAL images. Further model improvements and evaluation are needed.
+
+**Validation note:** The validation dataset contains only 16 images, so its accuracy is not a reliable estimate of generalization performance.
+
+The trained model is saved in `.keras` format and can be loaded by the Streamlit application for predictions.
+
