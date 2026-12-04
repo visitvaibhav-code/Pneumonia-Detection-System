@@ -1,0 +1,11 @@
+.venv/
+venv/
+Dataset/
+wheelhouse/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+*.log
+*.keras
+*.h5
